@@ -1,5 +1,10 @@
 package com.nebula.playground;
 
+import java.util.List;
+
+import com.nebula.analysis.Analyzer;
+import com.nebula.analysis.filter.LowerCaseFilter;
+import com.nebula.analysis.token.StandardTokenizer;
 import com.nebula.document.mapping.FieldMapping;
 import com.nebula.document.mapping.IndexDefinition;
 import com.nebula.document.mapping.IndexMapping;
@@ -14,8 +19,9 @@ public class MappingDemo {
 				.addField(new FieldMapping("price", FieldType.DOUBLE, false, true)).build();
 		IndexDefinition products = IndexDefinition.builder("products").mapping(productMapping).build();
 
-		System.out.println(products.getName());
-		System.out.println(products.getMapping().fields());
+		Analyzer analyzer = new Analyzer(new StandardTokenizer(), List.of(new LowerCaseFilter()));
+		
+		
 
 		Document product = Document.builder("P101")
 
